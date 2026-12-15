@@ -30,7 +30,7 @@ export default function BusinessPage() {
           <section key={f.key} id={f.key} className="scroll-mt-36 border-b border-ink/80">
             <div className="mx-auto max-w-[1200px] px-5 py-20 md:py-28">
               <div className="grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-end">
-                <div>
+                <div data-reveal>
                   <p className="num text-[64px] font-bold leading-none text-gold md:text-[96px]">
                     {String(i + 1).padStart(2, "0")}
                   </p>
@@ -38,9 +38,11 @@ export default function BusinessPage() {
                   <p className="mt-3 text-[18px] font-bold text-brown">{f.lead}</p>
                   <p className="mt-5 max-w-[540px] text-[17px] leading-[1.9] text-muted">{f.body}</p>
                 </div>
-                <img src={f.cover} alt="" loading="lazy" className="photo aspect-[3/2] w-full" />
+                <div data-reveal="photo">
+                  <img src={f.cover} alt="" loading="lazy" className="photo aspect-[3/2] w-full" />
+                </div>
               </div>
-              <ul className="mt-14 border-t border-ink/80">
+              <ul data-reveal-stagger className="mt-14 border-t border-ink/80">
                 {items.map((p) => (
                   <ProjectRow key={p.id} project={p} />
                 ))}

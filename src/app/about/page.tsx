@@ -18,11 +18,11 @@ export default function AboutPage() {
 
       {/* 인사말 */}
       <section className="mx-auto grid max-w-[1200px] gap-12 px-5 py-20 md:grid-cols-[1fr_1fr] md:gap-20 md:py-28">
-        <figure>
+        <figure data-reveal="photo">
           <img src="/photos/members.jpg" alt="고사리협동조합 회원사 대표 다섯 사람" className="photo w-full" />
           <figcaption className="mt-3 text-[14px] text-muted">고사리협동조합을 이루는 다섯 회원사 대표</figcaption>
         </figure>
-        <div>
+        <div data-reveal>
           <h2 className="font-serif text-[30px] font-bold text-ink md:text-[40px]">함께한 10년을 돌아보며 다시 10년을</h2>
           <div className="mt-8 space-y-6 text-[18px] leading-[1.95] text-ink">
             <p>
@@ -41,11 +41,11 @@ export default function AboutPage() {
       {/* 회원사 */}
       <section className="border-t border-ink/80">
         <div className="mx-auto max-w-[1200px] px-5 py-20 md:py-28">
-          <h2 className="font-serif text-[30px] font-bold text-ink md:text-[40px]">다섯 회원사</h2>
+          <h2 data-reveal className="font-serif text-[30px] font-bold text-ink md:text-[40px]">다섯 회원사</h2>
           <p className="mt-3 text-[18px] text-muted">각자의 전문성을 가진 다섯 곳이 모여 고사리를 이룹니다.</p>
-          <ol className="mt-12 border-t border-ink/80">
+          <ol data-reveal-stagger className="mt-12 border-t border-ink/80">
             {MEMBERS.map((m, i) => (
-              <li key={m.org} className="grid grid-cols-[48px_1fr] gap-4 border-b border-line py-7 md:grid-cols-[72px_1fr_1fr_1.4fr] md:items-baseline md:gap-8">
+              <li key={m.org} data-reveal className="grid grid-cols-[48px_1fr] gap-4 border-b border-line py-7 md:grid-cols-[72px_1fr_1fr_1.4fr] md:items-baseline md:gap-8">
                 <span className="num text-[20px] font-bold text-gold">0{i + 1}</span>
                 <span className="font-serif text-[24px] font-bold text-ink">{m.org}</span>
                 <span className="col-start-2 text-[18px] text-ink md:col-start-auto">{m.name}</span>
@@ -58,7 +58,7 @@ export default function AboutPage() {
 
       {/* 10주년 책자 */}
       <section className="border-t border-ink/80">
-        <div className="mx-auto max-w-[1200px] px-5 pb-10 pt-20 md:pt-28">
+        <div data-reveal className="mx-auto max-w-[1200px] px-5 pb-10 pt-20 md:pt-28">
           <p className="text-[15px] font-bold tracking-[0.08em] text-gold">10주년 기념 책자 · <span className="num">{tenth.pages.length}</span>장</p>
           <h2 className="mt-3 font-serif text-[30px] font-bold text-ink md:text-[40px]">고사리의 10년을 한 권에</h2>
           <p className="mt-4 max-w-[640px] text-[17px] leading-[1.85] text-muted">
@@ -71,10 +71,10 @@ export default function AboutPage() {
       {/* 연혁 */}
       <section id="history" className="scroll-mt-24 bg-brown-deep text-white">
         <div className="mx-auto max-w-[1200px] px-5 py-20 md:py-28">
-          <h2 className="font-serif text-[30px] font-bold md:text-[40px]">걸어온 길</h2>
-          <ol className="mt-12 border-t border-white/30">
+          <h2 data-reveal className="font-serif text-[30px] font-bold md:text-[40px]">걸어온 길</h2>
+          <ol data-reveal-stagger className="mt-12 border-t border-white/30">
             {HISTORY.map((h) => (
-              <li key={h.date} className="grid grid-cols-[110px_1fr] gap-6 border-b border-white/15 py-6 md:grid-cols-[200px_1fr]">
+              <li key={h.date} data-reveal className="grid grid-cols-[110px_1fr] gap-6 border-b border-white/15 py-6 md:grid-cols-[200px_1fr]">
                 <span className="num text-[22px] font-bold text-gold md:text-[28px]">{h.date}</span>
                 <span className="text-[18px] leading-8 text-white/90 md:text-[20px]">{h.text}</span>
               </li>

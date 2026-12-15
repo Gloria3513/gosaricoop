@@ -54,18 +54,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     <article>
       {/* 머리 */}
       <header className="mx-auto max-w-[1200px] px-5 pt-12 md:pt-16">
-        <nav className="text-[15px] text-muted">
+        <nav className="rise text-[15px] text-muted">
           <Link href="/archive" className="hover:text-brown">사업 기록</Link>
           <span className="mx-2">/</span>
           <Link href={`/archive#y${p.year}`} className="num hover:text-brown">{p.year}</Link>
         </nav>
-        <h1 className="mt-6 max-w-[960px] font-serif text-[36px] font-bold leading-[1.22] text-ink md:text-[60px]">
-          {p.title}
+        <h1 className="mask-rise mt-6 max-w-[960px] font-serif text-[36px] font-bold leading-[1.22] text-ink md:text-[60px]">
+          <span style={{ animationDelay: "150ms" }}>{p.title}</span>
         </h1>
       </header>
 
       {/* 큰 사진 */}
-      <figure className="mx-auto mt-10 max-w-[1200px] px-5 md:mt-14">
+      <figure data-reveal="photo" className="mx-auto mt-10 max-w-[1200px] px-5 md:mt-14" style={{ transitionDelay: "350ms" }}>
         <img src={hero.src} alt={hero.caption} className="photo max-h-[78vh] w-full" />
         <figcaption className="mt-3 text-[14px] text-muted">{hero.caption}</figcaption>
       </figure>
@@ -73,16 +73,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {/* 본문 + 정보 */}
       <section className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 md:grid-cols-[320px_1fr] md:gap-20 md:py-24">
         <aside>
-          <dl className="border-t border-ink/80">
+          <dl data-reveal-stagger className="border-t border-ink/80">
             {meta.map(([k, v]) => (
-              <div key={k} className="border-b border-line py-4">
+              <div key={k} data-reveal className="border-b border-line py-4">
                 <dt className="text-[13px] font-bold tracking-[0.06em] text-gold">{k}</dt>
                 <dd className="mt-1 text-[16px] leading-7 text-ink">{v}</dd>
               </div>
             ))}
           </dl>
           {others.length > 0 && (
-            <div className="mt-8 space-y-3">
+            <div data-reveal className="mt-8 space-y-3">
               {others.map((l) => (
                 <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="group block border border-ink px-5 py-4 hover:bg-ink hover:text-white">
                   <span className="text-[12px] font-bold text-gold">{LINK_KIND_LABEL[l.kind]} ↗</span>
@@ -92,9 +92,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             </div>
           )}
         </aside>
-        <div className="max-w-[700px] space-y-7 text-[18px] leading-[1.95] text-ink md:text-[19px]">
+        <div data-reveal-stagger className="max-w-[700px] space-y-7 text-[18px] leading-[1.95] text-ink md:text-[19px]">
           {d.body.map((t, i) => (
-            <p key={i} className={i === 0 ? "font-serif text-[21px] font-semibold leading-[1.8] md:text-[24px]" : ""}>
+            <p key={i} data-reveal className={i === 0 ? "font-serif text-[21px] font-semibold leading-[1.8] md:text-[24px]" : ""}>
               {t}
             </p>
           ))}
@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {/* 전자책 */}
       {books.map((b) => (
         <section key={b.id} className="border-t border-ink/80">
-          <div className="mx-auto max-w-[1200px] px-5 pb-8 pt-14">
+          <div data-reveal className="mx-auto max-w-[1200px] px-5 pb-8 pt-14">
             <p className="text-[14px] font-bold tracking-[0.06em] text-gold">전자책 · <span className="num">{b.pages.length}</span>쪽</p>
             <h2 className="mt-2 font-serif text-[26px] font-bold text-ink md:text-[34px]">{b.title}</h2>
             <p className="mt-2 text-[16px] text-muted">{b.subtitle} · {b.by}</p>
@@ -117,7 +117,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {videos.length > 0 && (
         <section className="bg-ink text-white">
           <div className="mx-auto max-w-[1200px] px-5 py-16 md:py-24">
-            <h2 className="font-serif text-[28px] font-bold md:text-[36px]">영상으로 보기</h2>
+            <h2 data-reveal className="font-serif text-[28px] font-bold md:text-[36px]">영상으로 보기</h2>
             <div className={`mt-10 grid gap-10 ${videos.length > 1 ? "md:grid-cols-2" : "max-w-[900px]"}`}>
               {videos.map((v) => (
                 <div key={v.youtubeId} className="[&_figcaption]:text-white/70">
@@ -132,12 +132,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {/* 사진 */}
       {rest.length > 0 && (
         <section className="mx-auto max-w-[1200px] px-5 py-16 md:py-24">
-          <h2 className="border-b border-ink/80 pb-5 font-serif text-[28px] font-bold md:text-[36px]">
+          <h2 data-reveal className="border-b border-ink/80 pb-5 font-serif text-[28px] font-bold md:text-[36px]">
             현장 사진 <span className="num text-[20px] text-gold">{d.gallery.length}</span>
           </h2>
           <div className="mt-10 columns-1 gap-6 sm:columns-2">
             {rest.map((g, i) => (
-              <figure key={g.src} className="mb-8 break-inside-avoid">
+              <figure key={g.src} data-reveal="photo" className="mb-8 break-inside-avoid">
                 <img src={g.src} alt={g.caption} loading="lazy" className="photo w-full" />
                 <figcaption className="mt-3 flex gap-3 text-[15px] leading-6 text-muted">
                   <span className="num font-bold text-gold">{String(i + 2).padStart(2, "0")}</span>
@@ -170,8 +170,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {/* 같은 분야 */}
       {related.length > 0 && (
         <section className="mx-auto max-w-[1200px] px-5 py-16 md:py-24">
-          <h2 className="font-serif text-[24px] font-bold text-ink md:text-[30px]">같은 분야의 다른 사업</h2>
-          <ul className="mt-6 border-t border-ink/80">
+          <h2 data-reveal className="font-serif text-[24px] font-bold text-ink md:text-[30px]">같은 분야의 다른 사업</h2>
+          <ul data-reveal-stagger className="mt-6 border-t border-ink/80">
             {related.map((r) => (
               <ProjectRow key={r.id} project={r} />
             ))}

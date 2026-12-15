@@ -3,6 +3,7 @@ import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const notoSansKR = Noto_Sans_KR({
   variable: "--font-noto-sans",
@@ -38,11 +39,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${notoSansKR.variable} ${notoSerifKR.variable} antialiased`}>
+    <html lang="ko" className={`${notoSansKR.variable} ${notoSerifKR.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* 첫 그림 전에 움직임 준비 — 움직임 줄이기를 켠 기기는 그대로 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rv')`,
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <ScrollReveal />
       </body>
     </html>
   );

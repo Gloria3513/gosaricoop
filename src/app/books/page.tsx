@@ -14,9 +14,9 @@ export default function BooksPage() {
         lead="고사리가 만든 책과 교재를 누리집에서 바로 넘겨 볼 수 있습니다. 표지를 누르면 열립니다."
       />
       <section className="mx-auto max-w-[1200px] px-5 py-20">
-        <ul className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-reveal-stagger className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {BOOKS.map((b) => (
-            <li key={b.id}>
+            <li key={b.id} data-reveal>
               <Link href={`/books/${b.id}`} className="group block">
                 <div className="flex aspect-[4/5] items-center justify-center bg-[#2b2219] p-8">
                   <img

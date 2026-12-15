@@ -30,11 +30,11 @@ export default function ArchivePage() {
           const items = PROJECTS.filter((p) => p.year === y);
           return (
             <section key={y} id={`y${y}`} className="scroll-mt-36 pt-16 md:grid md:grid-cols-[200px_1fr] md:gap-10 md:pt-20">
-              <div className="border-b border-ink/80 pb-4 md:border-0 md:pb-0">
+              <div data-reveal className="border-b border-ink/80 pb-4 md:border-0 md:pb-0">
                 <h2 className="num text-[52px] font-bold leading-none text-ink md:sticky md:top-40 md:text-[72px]">{y}</h2>
                 <p className="mt-2 text-[15px] text-muted">{items.length}개 사업</p>
               </div>
-              <ul className="md:border-t md:border-ink/80">
+              <ul data-reveal-stagger className="md:border-t md:border-ink/80">
                 {items.map((p) => (
                   <ProjectRow key={p.id} project={p} showYear={false} />
                 ))}
@@ -42,7 +42,7 @@ export default function ArchivePage() {
             </section>
           );
         })}
-        <p className="mt-20 border-t border-line pt-8 text-[16px] leading-8 text-muted">
+        <p data-reveal className="mt-20 border-t border-line pt-8 text-[16px] leading-8 text-muted">
           2024년 이후의 사업은 정리하는 대로 이어서 싣겠습니다.
         </p>
       </div>

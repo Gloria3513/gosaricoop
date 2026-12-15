@@ -19,14 +19,20 @@ export function PageHead({
   lead?: string;
 }) {
   return (
-    <section className="border-b border-ink/80">
+    <section className="relative">
       <div className="mx-auto max-w-[1200px] px-5 pb-14 pt-16 md:pb-20 md:pt-24">
-        <p className="text-[15px] font-bold tracking-[0.08em] text-gold">{kicker}</p>
-        <h1 className="mt-4 font-serif text-[40px] font-bold leading-[1.18] text-ink md:text-[64px]">
-          {title}
+        <span aria-hidden className="draw-x block h-[3px] w-14 bg-gold" />
+        <p className="rise mt-5 text-[15px] font-bold tracking-[0.08em] text-gold" style={{ animationDelay: "150ms" }}>{kicker}</p>
+        <h1 className="mask-rise mt-4 font-serif text-[40px] font-bold leading-[1.18] text-ink md:text-[64px]">
+          <span style={{ animationDelay: "250ms" }}>{title}</span>
         </h1>
-        {lead && <p className="mt-7 max-w-[680px] text-[18px] leading-[1.85] text-muted md:text-[20px]">{lead}</p>}
+        {lead && (
+          <p className="rise mt-7 max-w-[680px] text-[18px] leading-[1.85] text-muted md:text-[20px]" style={{ animationDelay: "650ms" }}>
+            {lead}
+          </p>
+        )}
       </div>
+      <span aria-hidden className="draw-x absolute inset-x-0 bottom-0 block h-px bg-ink/80" style={{ animationDelay: "300ms" }} />
     </section>
   );
 }
@@ -44,7 +50,7 @@ export function SectionHead({
   link?: { href: string; label: string };
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-5 border-b border-ink/80 pb-6">
+    <div data-reveal className="flex flex-wrap items-end justify-between gap-5 border-b border-ink/80 pb-6">
       <div>
         {no && <p className="num text-[15px] font-bold text-gold">{no}</p>}
         <h2 className="mt-1 font-serif text-[30px] font-bold leading-tight text-ink md:text-[42px]">{title}</h2>
@@ -107,13 +113,13 @@ export function ProjectRow({ project, showYear = true }: { project: Project; sho
           <LinkBadges id={project.id} />
         </div>
       </div>
-      <p className="hidden self-center text-[15px] font-bold text-brown sm:block">
+      <p className="hidden self-center text-[15px] font-bold text-brown transition-transform duration-300 group-hover:translate-x-1.5 sm:block">
         {detail ? "자세히 →" : ""}
       </p>
     </div>
   );
   return (
-    <li className="border-b border-line">
+    <li data-reveal className="border-b border-line">
       {detail ? (
         <Link href={`/projects/${project.id}`} className="group block">
           {inner}
@@ -127,7 +133,7 @@ export function ProjectRow({ project, showYear = true }: { project: Project; sho
 
 export function YouTube({ id, title }: { id: string; title: string }) {
   return (
-    <figure>
+    <figure data-reveal>
       <div className="relative aspect-video w-full overflow-hidden bg-ink">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}`}
