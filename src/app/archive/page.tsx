@@ -1,41 +1,51 @@
 import type { Metadata } from "next";
-import PageTitle from "@/components/PageTitle";
-import ProjectCard from "@/components/ProjectCard";
 import { PROJECTS, YEARS } from "@/data/projects";
+import { DETAILS } from "@/data/details";
+import { PageHead, ProjectRow } from "@/components/parts";
 
 export const metadata: Metadata = { title: "사업 기록 | 고사리협동조합" };
 
 export default function ArchivePage() {
+  const withDetail = PROJECTS.filter((p) => DETAILS[p.id]).length;
   return (
     <>
-      <PageTitle
-        eyebrow="사업 기록"
-        title="고사리가 걸어온 해들"
-        lead="해마다 어떤 곳에서 누구와 무엇을 했는지 사진과 함께 모았습니다."
+      <PageHead
+        kicker="사업 기록 · 2013 – 2023"
+        title={<>고사리가 걸어온 해들</>}
+        lead={`10주년 책자에 담은 ${PROJECTS.length}개의 사업을 해마다 모았습니다. 그 가운데 ${withDetail}개는 눌러서 현장 사진과 영상, 3D 둘러보기까지 볼 수 있습니다.`}
       />
 
-      <nav className="sticky top-20 z-40 border-b border-line bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3">
+      <nav className="sticky top-[76px] z-40 border-b border-line bg-white">
+        <div className="mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-5 py-3">
           {YEARS.map((y) => (
-            <a key={y} href={`#y${y}`} className="shrink-0 rounded-full border border-line px-4 py-2 text-[15px] font-medium text-muted hover:border-brown hover:text-brown">
+            <a key={y} href={`#y${y}`} className="num shrink-0 px-3 py-1.5 text-[17px] font-bold text-muted hover:text-brown">
               {y}
             </a>
           ))}
         </div>
       </nav>
 
-      {YEARS.map((y) => (
-        <section key={y} id={`y${y}`} className="scroll-mt-36 border-b border-line">
-          <div className="mx-auto max-w-6xl px-5 py-16">
-            <h2 className="text-[40px] font-bold text-gold md:text-[52px]">{y}</h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {PROJECTS.filter((p) => p.year === y).map((p) => (
-                <ProjectCard key={p.id} project={p} showYear={false} />
-              ))}
-            </div>
-          </div>
-        </section>
-      ))}
+      <div className="mx-auto max-w-[1200px] px-5 pb-24">
+        {YEARS.map((y) => {
+          const items = PROJECTS.filter((p) => p.year === y);
+          return (
+            <section key={y} id={`y${y}`} className="scroll-mt-36 pt-16 md:grid md:grid-cols-[200px_1fr] md:gap-10 md:pt-20">
+              <div className="border-b border-ink/80 pb-4 md:border-0 md:pb-0">
+                <h2 className="num text-[52px] font-bold leading-none text-ink md:sticky md:top-40 md:text-[72px]">{y}</h2>
+                <p className="mt-2 text-[15px] text-muted">{items.length}개 사업</p>
+              </div>
+              <ul className="md:border-t md:border-ink/80">
+                {items.map((p) => (
+                  <ProjectRow key={p.id} project={p} showYear={false} />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+        <p className="mt-20 border-t border-line pt-8 text-[16px] leading-8 text-muted">
+          2024년 이후의 사업은 정리하는 대로 이어서 싣겠습니다.
+        </p>
+      </div>
     </>
   );
 }

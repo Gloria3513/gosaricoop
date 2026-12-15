@@ -145,7 +145,7 @@ export const PROJECTS: Project[] = [
     fields: ["tour"],
     summary:
       "2012년부터 해마다 이어 온 답사입니다. 2023년 하반기에는 「한국의 피라미드」를 주제로 경주·함안·창녕의 능과 고분군을 둘러보았습니다.",
-    photos: [p("p12-059"), p("p12-056")],
+    photos: [p("p12-056"), p("p12-059"), p("p12-058")],
   },
   // 2022
   {
@@ -261,7 +261,7 @@ export const PROJECTS: Project[] = [
     fields: ["video", "tour"],
     summary:
       "서울 문래동에서 남해 물건마을까지, 쉽게 가 보기 어려운 역사·문화 현장에서 전문가의 이야기를 듣는 온라인 답사를 6회 제작했습니다.",
-    photos: [p("p25-123"), p("p25-124"), p("p25-121")],
+    photos: [p("p25-124"), p("p25-123"), p("p26-126"), p("p26-127")],
   },
   {
     id: "yeoncheon-station",
@@ -271,7 +271,7 @@ export const PROJECTS: Project[] = [
     fields: ["digital"],
     summary:
       "경원선 복선화로 사라지게 된 연천역을 VR로 기록했습니다.",
-    photos: [p("p26-128"), p("p26-127")],
+    photos: [p("p26-128")],
   },
   {
     id: "jeju-samyang",

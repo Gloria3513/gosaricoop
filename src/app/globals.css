@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
-/* 고사리협동조합 로고에서 뽑은 색: 짙은 갈색 · 금빛 · 새싹 초록 */
+/* 고사리협동조합 — 박물관 도록처럼: 흰 바탕, 짙은 갈색 글씨, 바탕체 제목, 금빛은 숫자·작은 표시에만 */
 @theme inline {
   --font-sans: var(--font-noto-sans);
+  --font-serif: var(--font-noto-serif);
+  --color-ink: #22160d;
   --color-brown: #5a3115;
-  --color-brown-soft: #7a5233;
-  --color-gold: #cea03b;
-  --color-sprout: #5f9a2e;
-  --color-ink: #2a2118;
-  --color-muted: #6b6259;
-  --color-line: #ece6df;
+  --color-brown-deep: #3d200c;
+  --color-gold: #a5761c;
+  --color-sprout: #4f8a2b;
+  --color-muted: #6a5f55;
+  --color-line: #e5ded6;
 }
 
 html {
@@ -20,9 +21,22 @@ body {
   background: #ffffff;
   color: var(--color-ink);
   word-break: keep-all;
+  font-size: 17px;
 }
 
 .photo {
   object-fit: cover;
-  background: #f3efea;
+  background: #eee9e3;
+}
+
+.num {
+  font-family: var(--font-noto-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 사진 위 글씨가 읽히도록 아래쪽만 어둡게 */
+.shade {
+  background:
+    linear-gradient(to right, rgba(20, 12, 6, 0.55) 0%, rgba(20, 12, 6, 0.15) 60%, rgba(20, 12, 6, 0) 100%),
+    linear-gradient(to top, rgba(20, 12, 6, 0.85) 0%, rgba(20, 12, 6, 0.45) 45%, rgba(20, 12, 6, 0.08) 100%);
 }

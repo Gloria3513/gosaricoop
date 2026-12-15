@@ -1,65 +1,71 @@
 import type { Metadata } from "next";
-import PageTitle from "@/components/PageTitle";
 import { HISTORY, MEMBERS } from "@/data/projects";
+import { PageHead } from "@/components/parts";
 
 export const metadata: Metadata = { title: "고사리 소개 | 고사리협동조합" };
 
 export default function AboutPage() {
   return (
     <>
-      <PageTitle
-        eyebrow="고사리 소개"
-        title="옛 역사를 익히는 곳, 고사리"
+      <PageHead
+        kicker="고사리 소개"
+        title={<>옛 역사를 익히는 곳,<br />고사리</>}
         lead="‘고사리(古史肄)’는 옛 古, 역사 史, 익힐 肄 — ‘옛 역사를 익힌다’는 뜻입니다. 잊혀 가는 전통문화와 소중한 우리 역사를 즐겁게 익히도록 문화·역사 전문가가 모여 만든 협동조합입니다."
       />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1fr_1.1fr] md:items-start">
-        <img src="/photos/members.jpg" alt="고사리협동조합 회원사 대표들" className="photo w-full rounded-2xl" />
+      {/* 인사말 */}
+      <section className="mx-auto grid max-w-[1200px] gap-12 px-5 py-20 md:grid-cols-[1fr_1fr] md:gap-20 md:py-28">
+        <figure>
+          <img src="/photos/members.jpg" alt="고사리협동조합 회원사 대표 다섯 사람" className="photo w-full" />
+          <figcaption className="mt-3 text-[14px] text-muted">고사리협동조합을 이루는 다섯 회원사 대표</figcaption>
+        </figure>
         <div>
-          <h2 className="text-[28px] font-bold text-brown md:text-[34px]">인사말</h2>
-          <div className="mt-6 space-y-5 text-[17px] leading-8 text-muted">
+          <h2 className="font-serif text-[30px] font-bold text-ink md:text-[40px]">함께한 10년을 돌아보며 다시 10년을</h2>
+          <div className="mt-8 space-y-6 text-[18px] leading-[1.95] text-ink">
             <p>
-              고사리협동조합은 문화유산 활용에 집중하며 다양한 콘텐츠를 개발해 왔습니다. 많은 지역의
-              문화유산을 체험하고, 더불어 많은 분을 만났습니다. 기뻐서 웃었고, 지치고 힘들어도 웃었습니다.
+              고사리협동조합은 문화유산 활용에 집중하며 다양한 콘텐츠를 만들어 왔습니다. 많은 지역의 문화유산을
+              체험하고, 더불어 많은 분을 만났습니다. 기뻐서 웃었고, 지치고 힘들어도 웃었습니다.
             </p>
             <p>
-              지식 전달 중심의 교육에서 벗어나 올바르고 재미있는 문화·역사 콘텐츠를 계속 만들어 내는 것.
-              그것이 고사리협동조합의 꿈입니다. 지나온 10년을 밑거름 삼아 앞으로의 10년을 새로운 마음으로
-              준비합니다.
+              지식 전달 중심의 교육에서 벗어나 올바르고 재미있는 문화·역사 콘텐츠를 계속 만들어 내는 것. 그것이
+              고사리협동조합의 꿈입니다. 지나온 10년을 밑거름 삼아 앞으로의 10년을 새로운 마음으로 준비합니다.
             </p>
-            <p className="font-bold text-ink">고사리협동조합 대표 김미희</p>
+            <p className="pt-2 font-serif text-[20px] font-bold">고사리협동조합 대표 김미희</p>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#faf8f5]">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="text-[28px] font-bold text-brown md:text-[34px]">함께하는 다섯 회원사</h2>
-          <p className="mt-3 text-[17px] text-muted">각자의 전문성을 가진 다섯 곳이 모여 고사리를 이룹니다.</p>
-          <img src="/photos/p3-001.jpg" alt="퍼니고사리, 해피트리북스, 애듀장터, 한발두발, 경기문화강사모임" className="mt-8 w-full max-w-3xl rounded-2xl bg-white" />
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {MEMBERS.map((m) => (
-              <li key={m.org} className="rounded-2xl border border-line bg-white p-5">
-                <p className="text-[18px] font-bold text-brown">{m.org}</p>
-                <p className="mt-2 text-[16px] font-medium text-ink">{m.name}</p>
-                <p className="mt-1 text-[14px] leading-6 text-muted">{m.note}</p>
+      {/* 회원사 */}
+      <section className="border-t border-ink/80">
+        <div className="mx-auto max-w-[1200px] px-5 py-20 md:py-28">
+          <h2 className="font-serif text-[30px] font-bold text-ink md:text-[40px]">다섯 회원사</h2>
+          <p className="mt-3 text-[18px] text-muted">각자의 전문성을 가진 다섯 곳이 모여 고사리를 이룹니다.</p>
+          <ol className="mt-12 border-t border-ink/80">
+            {MEMBERS.map((m, i) => (
+              <li key={m.org} className="grid grid-cols-[48px_1fr] gap-4 border-b border-line py-7 md:grid-cols-[72px_1fr_1fr_1.4fr] md:items-baseline md:gap-8">
+                <span className="num text-[20px] font-bold text-gold">0{i + 1}</span>
+                <span className="font-serif text-[24px] font-bold text-ink">{m.org}</span>
+                <span className="col-start-2 text-[18px] text-ink md:col-start-auto">{m.name}</span>
+                <span className="col-start-2 text-[16px] text-muted md:col-start-auto">{m.note}</span>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      <section id="history" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20">
-        <h2 className="text-[28px] font-bold text-brown md:text-[34px]">걸어온 길</h2>
-        <ol className="mt-10 border-l-2 border-gold/50">
-          {HISTORY.map((h) => (
-            <li key={h.date} className="relative pb-8 pl-8 last:pb-0">
-              <span className="absolute -left-[7px] top-2 h-3 w-3 rounded-full bg-gold" />
-              <p className="text-[15px] font-bold text-gold">{h.date}</p>
-              <p className="mt-1 text-[18px] text-ink">{h.text}</p>
-            </li>
-          ))}
-        </ol>
+      {/* 연혁 */}
+      <section id="history" className="scroll-mt-24 bg-brown-deep text-white">
+        <div className="mx-auto max-w-[1200px] px-5 py-20 md:py-28">
+          <h2 className="font-serif text-[30px] font-bold md:text-[40px]">걸어온 길</h2>
+          <ol className="mt-12 border-t border-white/30">
+            {HISTORY.map((h) => (
+              <li key={h.date} className="grid grid-cols-[110px_1fr] gap-6 border-b border-white/15 py-6 md:grid-cols-[200px_1fr]">
+                <span className="num text-[22px] font-bold text-gold md:text-[28px]">{h.date}</span>
+                <span className="text-[18px] leading-8 text-white/90 md:text-[20px]">{h.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     </>
   );

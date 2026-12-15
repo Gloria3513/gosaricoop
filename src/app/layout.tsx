@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR } from "next/font/google";
+import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,6 +8,12 @@ const notoSansKR = Noto_Sans_KR({
   variable: "--font-noto-sans",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
+});
+
+const notoSerifKR = Noto_Serif_KR({
+  variable: "--font-noto-serif",
+  subsets: ["latin"],
+  weight: ["600", "700", "900"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "고사리협동조합",
     description: "우리의 역사를 올바르고 재미있게 — 문화유산 현장에서 하는 살아있는 역사교육",
-    images: ["/photos/p9-037.jpg"],
+    images: ["/photos/large/p15-068.jpg"],
     locale: "ko_KR",
     type: "website",
   },
@@ -32,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${notoSansKR.variable} antialiased`}>
+    <html lang="ko" className={`${notoSansKR.variable} ${notoSerifKR.variable} antialiased`}>
       <body className="min-h-screen flex flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>

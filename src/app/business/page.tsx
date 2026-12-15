@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import PageTitle from "@/components/PageTitle";
 import { FIELDS, PROJECTS } from "@/data/projects";
+import { PageHead, ProjectRow } from "@/components/parts";
 
 export const metadata: Metadata = { title: "사업 분야 | 고사리협동조합" };
 
 export default function BusinessPage() {
   return (
     <>
-      <PageTitle
-        eyebrow="사업 분야"
-        title="교육하고, 기록하고, 남깁니다"
-        lead="문화재·박물관 맞춤 교육 프로그램 기획과 운영, 교재 개발, 영상 제작, VR·AR 제작, 3D 프린터로 만드는 교보재까지 — 더 많은 사람이 우리 문화와 역사를 즐겁게 알아가도록 일곱 갈래로 일합니다."
+      <PageHead
+        kicker="사업 분야"
+        title={<>교육하고, 기록하고,<br />남깁니다</>}
+        lead="문화재·박물관 맞춤 교육의 기획과 운영, 교재 개발, 영상 제작, VR·AR 제작, 3D 프린터로 만드는 교보재까지 — 더 많은 사람이 우리 문화와 역사를 즐겁게 알아가도록 일곱 갈래로 일합니다."
       />
 
-      <nav className="sticky top-20 z-40 border-b border-line bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3">
-          {FIELDS.map((f) => (
-            <a key={f.key} href={`#${f.key}`} className="shrink-0 rounded-full border border-line px-4 py-2 text-[15px] text-muted hover:border-brown hover:text-brown">
+      <nav className="sticky top-[76px] z-40 border-b border-line bg-white">
+        <div className="mx-auto flex max-w-[1200px] gap-6 overflow-x-auto px-5 py-4">
+          {FIELDS.map((f, i) => (
+            <a key={f.key} href={`#${f.key}`} className="shrink-0 text-[15px] font-medium text-muted hover:text-brown">
+              <span className="num mr-1.5 text-gold">{String(i + 1).padStart(2, "0")}</span>
               {f.title}
             </a>
           ))}
@@ -27,38 +27,28 @@ export default function BusinessPage() {
       {FIELDS.map((f, i) => {
         const items = PROJECTS.filter((x) => x.fields.includes(f.key));
         return (
-          <section key={f.key} id={f.key} className={`scroll-mt-36 ${i % 2 ? "bg-[#faf8f5]" : ""}`}>
-            <div className="mx-auto max-w-6xl px-5 py-16">
-              <p className="text-[15px] font-bold text-gold">{f.lead}</p>
-              <h2 className="mt-2 text-[28px] font-bold text-brown md:text-[36px]">{f.title}</h2>
-              <p className="mt-4 max-w-3xl text-[17px] leading-8 text-muted">{f.body}</p>
-              <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <section key={f.key} id={f.key} className="scroll-mt-36 border-b border-ink/80">
+            <div className="mx-auto max-w-[1200px] px-5 py-20 md:py-28">
+              <div className="grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-end">
+                <div>
+                  <p className="num text-[64px] font-bold leading-none text-gold md:text-[96px]">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h2 className="mt-5 font-serif text-[32px] font-bold leading-tight text-ink md:text-[44px]">{f.title}</h2>
+                  <p className="mt-3 text-[18px] font-bold text-brown">{f.lead}</p>
+                  <p className="mt-5 max-w-[540px] text-[17px] leading-[1.9] text-muted">{f.body}</p>
+                </div>
+                <img src={f.cover} alt="" loading="lazy" className="photo aspect-[3/2] w-full" />
+              </div>
+              <ul className="mt-14 border-t border-ink/80">
                 {items.map((p) => (
-                  <li key={p.id} className="overflow-hidden rounded-2xl border border-line bg-white">
-                    <img src={p.photos[0]} alt={p.title} loading="lazy" className="photo aspect-[16/10] w-full" />
-                    <div className="p-5">
-                      <p className="text-[14px] text-brown-soft">
-                        <span className="mr-2 font-bold text-gold">{p.year}</span>
-                        {p.partner}
-                      </p>
-                      <h3 className="mt-1 text-[18px] font-bold leading-snug text-ink">{p.title}</h3>
-                    </div>
-                  </li>
+                  <ProjectRow key={p.id} project={p} />
                 ))}
               </ul>
             </div>
           </section>
         );
       })}
-
-      <section className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-5 py-14 text-center">
-          <p className="text-[18px] text-muted">사업마다 자세한 이야기와 사진은 사업 기록에 있습니다.</p>
-          <Link href="/archive" className="mt-5 inline-block rounded-xl bg-brown px-7 py-4 text-[17px] font-bold text-white hover:bg-brown-soft">
-            연도별 사업 기록 보기
-          </Link>
-        </div>
-      </section>
     </>
   );
 }
