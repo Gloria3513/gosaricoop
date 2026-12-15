@@ -7,14 +7,23 @@ import Footer from "@/components/Footer";
 const notoSansKR = Noto_Sans_KR({
   variable: "--font-noto-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "고사리 협동조합 | 역사문화교육 전문",
+  metadataBase: new URL("https://gosaricoop.vercel.app"),
+  title: "고사리협동조합 | 우리의 역사를 올바르고 재미있게",
   description:
-    "고사리 협동조합은 역사문화교육 전문 협동조합입니다. 문화유산활용, 교구자료, 다양한 교육 프로그램을 제공합니다.",
-  keywords: "고사리협동조합, 역사교육, 문화유산, 교구자료, 박물관교육",
+    "옛 역사를 익힌다(古史肄). 2005년부터 문화유산 현장에서 살아있는 역사교육을 해 온 사회적기업 고사리협동조합입니다. 박물관 교육, 문화유산 활용 프로그램, 선사 유적 체험, 3D 스캔·VR 기록, 교육 영상과 교재를 만듭니다.",
+  keywords:
+    "고사리협동조합, 역사교육, 문화유산 교육, 박물관 교육, 오이도 선사유적공원, 생생문화재, 선사캠프, 3D 스캔, VR",
+  openGraph: {
+    title: "고사리협동조합",
+    description: "우리의 역사를 올바르고 재미있게 — 문화유산 현장에서 하는 살아있는 역사교육",
+    images: ["/photos/p9-037.jpg"],
+    locale: "ko_KR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

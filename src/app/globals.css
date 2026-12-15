@@ -1,41 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --color-primary: #8B4513;
-  --color-primary-light: #A0522D;
-  --color-primary-dark: #654321;
-  --color-accent: #D4A574;
-  --color-warm-bg: #FDF8F3;
-  --color-warm-card: #FAF3EB;
-  --color-text: #333333;
-  --color-text-light: #666666;
-  --color-border: #E8DDD0;
-}
-
+/* 고사리협동조합 로고에서 뽑은 색: 짙은 갈색 · 금빛 · 새싹 초록 */
 @theme inline {
   --font-sans: var(--font-noto-sans);
-  --color-background: #ffffff;
-  --color-foreground: #333333;
+  --color-brown: #5a3115;
+  --color-brown-soft: #7a5233;
+  --color-gold: #cea03b;
+  --color-sprout: #5f9a2e;
+  --color-ink: #2a2118;
+  --color-muted: #6b6259;
+  --color-line: #ece6df;
 }
 
-body {
-  background: var(--color-warm-bg);
-  color: var(--color-text);
-}
-
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  word-break: keep-all;
 }
-::-webkit-scrollbar-track {
-  background: var(--color-warm-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
-  border-radius: 4px;
+
+.photo {
+  object-fit: cover;
+  background: #f3efea;
 }
