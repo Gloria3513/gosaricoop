@@ -40,3 +40,75 @@ body {
     linear-gradient(to right, rgba(20, 12, 6, 0.55) 0%, rgba(20, 12, 6, 0.15) 60%, rgba(20, 12, 6, 0) 100%),
     linear-gradient(to top, rgba(20, 12, 6, 0.85) 0%, rgba(20, 12, 6, 0.45) 45%, rgba(20, 12, 6, 0.08) 100%);
 }
+
+/* ── 움직임 ───────────────────────────── */
+
+/* 사진이 천천히 다가오는 켄번스 */
+@keyframes kenburns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(-1.2%, -1%, 0); }
+}
+.kenburns {
+  animation: kenburns 9s ease-out both;
+  will-change: transform;
+}
+
+/* 타자 커서 — 금빛 막대 */
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.92em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: #e7c36a;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* 첫 화면 글이 아래서 떠오름 */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes caption-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+.caption-in {
+  animation: caption-in 0.8s ease-out both;
+}
+
+/* 화면에 들어오면 떠오르기 */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-up.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* 붓으로 위에서 아래로 쓰듯 드러내기 */
+.reveal-brush {
+  clip-path: inset(0 0 100% 0);
+  filter: blur(6px);
+  transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.35, 1), filter 1.3s ease-out;
+}
+.reveal-brush.is-on {
+  clip-path: inset(0 0 0 0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .rise, .caption-in, .caret { animation: none; }
+  .reveal-up, .reveal-brush { opacity: 1; transform: none; clip-path: none; filter: none; transition: none; }
+}

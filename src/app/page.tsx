@@ -2,6 +2,8 @@ import Link from "next/link";
 import { FIELDS, PARTNERS, PROJECTS } from "@/data/projects";
 import { LinkBadges, SectionHead } from "@/components/parts";
 import { BOOKS } from "@/data/books";
+import HeroMotion from "@/components/HeroMotion";
+import { CountUp, Reveal } from "@/components/Reveal";
 
 const FEATURED = PROJECTS.filter((x) => x.featured);
 
@@ -14,45 +16,26 @@ const NAME = [
 export default function Home() {
   return (
     <>
-      {/* 첫 화면 — 사진을 크게, 전시 설명처럼 캡션 */}
-      <section className="relative h-[86vh] min-h-[560px] w-full overflow-hidden bg-ink">
-        <img src="/photos/large/p15-068.jpg" alt="박물관 마당에서 흙을 파며 유물을 찾는 아이들" className="photo absolute inset-0 h-full w-full" />
-        <div className="shade absolute inset-0" />
-        <div className="relative mx-auto flex h-full max-w-[1200px] flex-col justify-end px-5 pb-14 md:pb-20">
-          <p className="text-[16px] font-bold tracking-[0.12em] text-white/85">古史肄 · 옛 역사를 익히다</p>
-          <h1 className="mt-4 font-serif text-[44px] font-bold leading-[1.15] text-white md:text-[80px]">
-            우리의 역사를
-            <br />
-            올바르고 재미있게
-          </h1>
-          <p className="mt-6 max-w-[600px] text-[18px] leading-[1.8] text-white/85 md:text-[20px]">
-            돌을 깨고, 불을 피우고, 흙을 파서 유물을 찾습니다. 2005년부터 문화유산 현장에서 역사를 가르쳐 온
-            사회적기업 고사리협동조합입니다.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link href="/archive" className="bg-white px-7 py-4 text-[17px] font-bold text-ink hover:bg-gold hover:text-white">
-              사업 기록 보기
-            </Link>
-            <Link href="/contact" className="border border-white/70 px-7 py-4 text-[17px] font-bold text-white hover:bg-white hover:text-ink">
-              교육 문의
-            </Link>
-          </div>
-        </div>
-        <p className="absolute bottom-4 right-5 text-[13px] text-white/60">경기도박물관 · 함께하는 박물관 스테이, 2022</p>
-      </section>
+      <HeroMotion />
 
       {/* 이름 풀이 */}
       <section className="mx-auto max-w-[1200px] px-5 py-24 md:py-32">
         <p className="text-[15px] font-bold tracking-[0.08em] text-gold">고사리라는 이름</p>
-        <p className="mt-4 max-w-[760px] font-serif text-[26px] font-bold leading-[1.6] text-ink md:text-[34px]">
-          “고사리 납품해 달라는 전화도 자주 받아요.” 고사리는 나물이 아니라, 옛 역사를 익힌다는 뜻입니다.
-        </p>
+        <Reveal>
+          <p className="mt-4 max-w-[760px] font-serif text-[26px] font-bold leading-[1.6] text-ink md:text-[34px]">
+            “고사리 납품해 달라는 전화도 자주 받아요.” 고사리는 나물이 아니라, 옛 역사를 익힌다는 뜻입니다.
+          </p>
+        </Reveal>
         <div className="mt-14 grid grid-cols-3 border-y border-ink/80">
           {NAME.map((n, i) => (
             <div key={n.ch} className={`py-10 text-center md:py-14 ${i ? "border-l border-line" : ""}`}>
-              <p className="font-serif text-[72px] font-black leading-none text-brown md:text-[128px]">{n.ch}</p>
-              <p className="mt-5 text-[17px] font-bold text-ink md:text-[20px]">{n.sound}</p>
-              <p className="mt-1 hidden text-[15px] text-muted sm:block">{n.text}</p>
+              <Reveal kind="brush" delay={i * 380}>
+                <p className="font-serif text-[72px] font-black leading-none text-brown md:text-[128px]">{n.ch}</p>
+              </Reveal>
+              <Reveal delay={i * 380 + 700}>
+                <p className="mt-5 text-[17px] font-bold text-ink md:text-[20px]">{n.sound}</p>
+                <p className="mt-1 hidden text-[15px] text-muted sm:block">{n.text}</p>
+              </Reveal>
             </div>
           ))}
         </div>
@@ -64,7 +47,9 @@ export default function Home() {
             [String(PROJECTS.length), "책에 담은 10년의 사업"],
           ].map(([n, t]) => (
             <div key={t}>
-              <dt className="num text-[44px] font-bold leading-none text-ink md:text-[56px]">{n}</dt>
+              <dt className="num text-[44px] font-bold leading-none text-ink md:text-[56px]">
+                <CountUp to={Number(n)} />
+              </dt>
               <dd className="mt-3 text-[16px] text-muted">{t}</dd>
             </div>
           ))}
@@ -77,6 +62,7 @@ export default function Home() {
         <ol>
           {FEATURED.map((p, i) => (
             <li key={p.id} className="border-b border-line">
+              <Reveal>
               <Link href={`/projects/${p.id}`} className="group grid gap-6 py-12 md:grid-cols-[1.25fr_1fr] md:gap-12">
                 <div className={`overflow-hidden ${i % 2 ? "md:order-2" : ""}`}>
                   <img src={p.photos[0]} alt={p.title} loading="lazy" className="photo aspect-[3/2] w-full transition-transform duration-500 group-hover:scale-[1.02]" />
@@ -96,6 +82,7 @@ export default function Home() {
                   </div>
                 </div>
               </Link>
+              </Reveal>
             </li>
           ))}
         </ol>
