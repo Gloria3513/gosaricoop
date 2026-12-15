@@ -9,6 +9,7 @@ const NAV = [
   { label: "사업 분야", href: "/business" },
   { label: "선사 유적 교육", href: "/prehistory" },
   { label: "사업 기록", href: "/archive" },
+  { label: "전자책", href: "/books" },
   { label: "문의", href: "/contact" },
 ];
 
@@ -25,7 +26,7 @@ export default function Header() {
           <img src="/brand/logo-color.png" alt="고사리협동조합" className="h-[54px] w-auto" />
         </Link>
 
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav className="hidden items-center gap-7 md:flex lg:gap-9">
           {NAV.map((item) => (
             <Link
               key={item.href}

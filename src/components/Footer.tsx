@@ -32,6 +32,7 @@ export default function Footer() {
           <Link href="/business" className="hover:text-white">사업 분야</Link>
           <Link href="/prehistory" className="hover:text-white">선사 유적 교육</Link>
           <Link href="/archive" className="hover:text-white">사업 기록</Link>
+          <Link href="/books" className="hover:text-white">전자책</Link>
           <Link href="/contact" className="hover:text-white">문의</Link>
         </nav>
       </div>

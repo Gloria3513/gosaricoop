@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { HISTORY, MEMBERS } from "@/data/projects";
 import { PageHead } from "@/components/parts";
+import BookViewer from "@/components/BookViewer";
+import { getBook } from "@/data/books";
 
 export const metadata: Metadata = { title: "고사리 소개 | 고사리협동조합" };
 
 export default function AboutPage() {
+  const tenth = getBook("gosari-10th")!;
   return (
     <>
       <PageHead
@@ -51,6 +54,18 @@ export default function AboutPage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      {/* 10주년 책자 */}
+      <section className="border-t border-ink/80">
+        <div className="mx-auto max-w-[1200px] px-5 pb-10 pt-20 md:pt-28">
+          <p className="text-[15px] font-bold tracking-[0.08em] text-gold">10주년 기념 책자 · <span className="num">{tenth.pages.length}</span>장</p>
+          <h2 className="mt-3 font-serif text-[30px] font-bold text-ink md:text-[40px]">고사리의 10년을 한 권에</h2>
+          <p className="mt-4 max-w-[640px] text-[17px] leading-[1.85] text-muted">
+            2013년부터 2023년까지의 사업과 함께한 분들의 축하 글을 모은 『고사리협동조합 2023–2013』을 그대로 넘겨 보세요.
+          </p>
+        </div>
+        <BookViewer book={tenth} compact />
       </section>
 
       {/* 연혁 */}

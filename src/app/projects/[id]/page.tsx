@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { PROJECTS } from "@/data/projects";
 import { DETAILS, getDetail, LINK_KIND_LABEL, otherLinks, youtubeLinks } from "@/data/details";
 import { fieldTitle, ProjectRow, YouTube } from "@/components/parts";
+import BookViewer from "@/components/BookViewer";
+import { booksForProject } from "@/data/books";
 
 // 상세가 있는 사업만, 사업 기록 순서(최근 → 옛날)대로
 const ORDER = PROJECTS.filter((p) => DETAILS[p.id]);
@@ -36,7 +38,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   const next = ORDER[idx + 1];
   const [hero, ...rest] = d.gallery;
   const videos = youtubeLinks(d);
-  const others = otherLinks(d);
+  const others = otherLinks(d).filter((l) => !l.url.startsWith("/books/"));
+  const books = booksForProject(id);
   const related = PROJECTS.filter((x) => x.id !== id && x.fields.some((f) => p.fields.includes(f))).slice(0, 4);
 
   const meta: [string, string][] = [
@@ -97,6 +100,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           ))}
         </div>
       </section>
+
+      {/* 전자책 */}
+      {books.map((b) => (
+        <section key={b.id} className="border-t border-ink/80">
+          <div className="mx-auto max-w-[1200px] px-5 pb-8 pt-14">
+            <p className="text-[14px] font-bold tracking-[0.06em] text-gold">전자책 · <span className="num">{b.pages.length}</span>쪽</p>
+            <h2 className="mt-2 font-serif text-[26px] font-bold text-ink md:text-[34px]">{b.title}</h2>
+            <p className="mt-2 text-[16px] text-muted">{b.subtitle} · {b.by}</p>
+          </div>
+          <BookViewer book={b} compact />
+        </section>
+      ))}
 
       {/* 영상 */}
       {videos.length > 0 && (

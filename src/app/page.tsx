@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FIELDS, PARTNERS, PROJECTS } from "@/data/projects";
 import { LinkBadges, SectionHead } from "@/components/parts";
+import { BOOKS } from "@/data/books";
 
 const FEATURED = PROJECTS.filter((x) => x.featured);
 
@@ -144,10 +145,35 @@ export default function Home() {
         </ol>
       </section>
 
+      {/* 전자책 */}
+      <section className="bg-[#2b2219] text-white">
+        <div className="mx-auto max-w-[1200px] px-5 py-24 md:py-28">
+          <div className="flex flex-wrap items-end justify-between gap-5 border-b border-white/30 pb-6">
+            <div>
+              <p className="num text-[15px] font-bold text-gold">04</p>
+              <h2 className="mt-1 font-serif text-[30px] font-bold md:text-[42px]">책으로 남긴 고사리</h2>
+              <p className="mt-3 text-[17px] text-white/70">누리집에서 바로 넘겨 보는 전자책</p>
+            </div>
+            <Link href="/books" className="text-[16px] font-bold underline decoration-1 underline-offset-[6px]">전자책 전체 →</Link>
+          </div>
+          <ul className="mt-12 grid gap-10 sm:grid-cols-3">
+            {BOOKS.map((b) => (
+              <li key={b.id}>
+                <Link href={`/books/${b.id}`} className="group block">
+                  <img src={`/books/${b.id}/cover.jpg`} alt={`${b.title} 표지`} loading="lazy" className="aspect-[5/7] w-full bg-white object-cover shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:-translate-y-1" />
+                  <p className="num mt-5 text-[14px] font-bold text-gold">{b.year} · {b.pages.length}쪽</p>
+                  <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug group-hover:underline">{b.title}</h3>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* 함께한 곳 */}
       <section className="border-t border-ink/80">
         <div className="mx-auto max-w-[1200px] px-5 py-20">
-          <p className="num text-[15px] font-bold text-gold">04 · 함께한 곳</p>
+          <p className="num text-[15px] font-bold text-gold">05 · 함께한 곳</p>
           <p className="mt-6 text-[20px] leading-[2.1] text-ink md:text-[24px]">
             {PARTNERS.map((name, i) => (
               <span key={name}>

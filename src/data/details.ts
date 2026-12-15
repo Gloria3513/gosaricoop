@@ -197,7 +197,7 @@ export const DETAILS: Record<string, Detail> = {
       { src: ph("p23-108"), caption: "진주청동기박물관 활동지 「흙으로 만든 둥근해」" },
       { src: ph("p23-109"), caption: "「흙으로 만든 둥근해」 안쪽" },
     ],
-    links: [{ kind: "ebook", label: "연천형 평화·역사 융합체험 디지털 교육 콘텐츠 (중등) 전자책", url: "http://historycoop.co.kr/edu1/mobile/index.html" }],
+    links: [{ kind: "ebook", label: "연천형 평화·역사 융합체험 디지털 교육 콘텐츠 (중등) 전자책 32쪽", url: "/books/yeoncheon-peace" }],
   },
   "lh-live-talk": {
     body: [
@@ -220,7 +220,7 @@ export const DETAILS: Record<string, Detail> = {
     gallery: [
       { src: ph("p26-128"), caption: "VR로 기록한 경원선 연천역" },
     ],
-    links: [{ kind: "ebook", label: "연천군 소재 경원선의 기록과 보존 (전자책)", url: "http://historycoop.co.kr/ganiyeog/mobile/index.html" }],
+    links: [{ kind: "ebook", label: "연천지역 내 경원선 간이역 기록과 보존 (전자책 96쪽)", url: "/books/gyeongwon-yeoncheon" }],
   },
   "jeju-samyang": {
     place: "제주 삼양동 유적 및 박물관",
