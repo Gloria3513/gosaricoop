@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { pageOg } from "../og";
 import { HISTORY, MEMBERS } from "@/data/projects";
 import { PageHead } from "@/components/parts";
 import BookViewer from "@/components/BookViewer";
 import { getBook } from "@/data/books";
 
-export const metadata: Metadata = { title: "고사리 소개 | 고사리협동조합" };
+export const metadata: Metadata = {
+  title: "고사리 소개 | 고사리협동조합",
+  description: "2005년부터 문화유산 현장에서 역사교육을 해 온 고사리협동조합의 사람들과 걸어온 길.",
+  openGraph: pageOg("고사리 소개 | 고사리협동조합", "2005년부터 문화유산 현장에서 역사교육을 해 온 고사리협동조합의 사람들과 걸어온 길."),
+};
 
 export default function AboutPage() {
   const tenth = getBook("gosari-10th")!;

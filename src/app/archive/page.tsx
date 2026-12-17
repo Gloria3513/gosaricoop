@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageOg } from "../og";
 import { PROJECTS, YEARS } from "@/data/projects";
 import { DETAILS } from "@/data/details";
 import { PageHead, ProjectRow } from "@/components/parts";
 
-export const metadata: Metadata = { title: "사업 기록 | 고사리협동조합" };
+export const metadata: Metadata = {
+  title: "사업 기록 | 고사리협동조합",
+  description: "해마다 고사리협동조합이 해 온 역사교육·문화유산 사업 기록.",
+  openGraph: pageOg("사업 기록 | 고사리협동조합", "해마다 고사리협동조합이 해 온 역사교육·문화유산 사업 기록."),
+};
 
 export default function ArchivePage() {
   const withDetail = PROJECTS.filter((p) => DETAILS[p.id]).length;

@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageOg } from "../og";
 import { CONTACT } from "@/data/projects";
 import { PageHead } from "@/components/parts";
 
-export const metadata: Metadata = { title: "문의 | 고사리협동조합" };
+export const metadata: Metadata = {
+  title: "문의 | 고사리협동조합",
+  description: "고사리협동조합에 교육·사업을 문의하세요.",
+  openGraph: pageOg("문의 | 고사리협동조합", "고사리협동조합에 교육·사업을 문의하세요."),
+};
 
 const KINDS = [
   "박물관·유적 교육 프로그램 기획과 운영",

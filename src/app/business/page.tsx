@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageOg } from "../og";
 import { FIELDS, PROJECTS } from "@/data/projects";
 import { PageHead, ProjectRow } from "@/components/parts";
 
-export const metadata: Metadata = { title: "사업 분야 | 고사리협동조합" };
+export const metadata: Metadata = {
+  title: "사업 분야 | 고사리협동조합",
+  description: "박물관 교육, 문화유산 활용 프로그램, 선사 유적 체험, 3D 스캔·VR 기록, 교육 영상과 교재.",
+  openGraph: pageOg("사업 분야 | 고사리협동조합", "박물관 교육, 문화유산 활용 프로그램, 선사 유적 체험, 3D 스캔·VR 기록, 교육 영상과 교재."),
+};
 
 export default function BusinessPage() {
   return (

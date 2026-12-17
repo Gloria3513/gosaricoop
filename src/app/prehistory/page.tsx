@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "../og";
 import Link from "next/link";
 import { PROJECTS } from "@/data/projects";
 import { getDetail, youtubeLinks } from "@/data/details";
@@ -8,6 +9,10 @@ export const metadata: Metadata = {
   title: "선사 유적 교육 | 고사리협동조합",
   description:
     "시흥 오이도 유적 「오이도 Go, Back, Jump!」, 시흥오이도박물관 유물 상자, 전곡선사박물관 선사캠프까지 — 고사리협동조합의 선사 유적 교육.",
+  openGraph: pageOg(
+    "선사 유적 교육 | 고사리협동조합",
+    "시흥 오이도 유적부터 전곡선사박물관 선사캠프까지 — 고사리협동조합의 선사 유적 교육.",
+  ),
 };
 
 // 오이도와 함께한 시간 — 옛날부터

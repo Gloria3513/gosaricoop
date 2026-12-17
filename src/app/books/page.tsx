@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageOg } from "../og";
 import Link from "next/link";
 import { BOOKS } from "@/data/books";
 import { PageHead } from "@/components/parts";
 
-export const metadata: Metadata = { title: "전자책 | 고사리협동조합" };
+export const metadata: Metadata = {
+  title: "전자책 | 고사리협동조합",
+  description: "고사리협동조합이 만든 책과 10주년 기념 책자를 화면에서 넘겨 보세요.",
+  openGraph: pageOg("전자책 | 고사리협동조합", "고사리협동조합이 만든 책과 10주년 기념 책자를 화면에서 넘겨 보세요."),
+};
 
 export default function BooksPage() {
   return (
